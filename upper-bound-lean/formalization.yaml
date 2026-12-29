@@ -1,0 +1,114 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Random Euclidean Steiner Tree Constant in 2D: Upper Bound C_112a <= 6987/10000"
+  description: >-
+    Lean 4.36.0 / Mathlib v4.36.0 formalization proving the rational upper bound
+    C_112a <= 6987/10000 (= 0.6987) for the planar random Euclidean Steiner minimal
+    tree constant (constant 112a in optimizationproblems) via pointwise Steiner-to-MST
+    domination, a finite-n Kruskal threshold integral, and a 68-rectangle symmetric
+    one-step left-probe bound.
+  authors:
+    - "G. Du"
+  responsible_maintainers:
+    - "G. Du"
+  license: "Apache-2.0"
+
+classification:
+  arxiv:
+    - "math.PR"
+    - "math.MG"
+  msc2020:
+    - "60D05"
+    - "05C05"
+
+sources:
+  - title: "Original proof: 68-rectangle symmetric one-step left-probe upper bound C_112a <= 6987/10000"
+    authors:
+      - "G. Du"
+    type: "original-proof"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: "First presentation of this 68-rectangle symmetric one-step left-probe certificate and Lean 4.36.0 proof yielding C_112a <= 6987/10000 (via L_SMT <= L_MST and the finite-n Kruskal threshold integral). No prior formalization of this certificate is known; it is weaker than Gupta's unrefereed computer-assisted bounds down to 0.6500859*."
+  - title: "Optimization problems: constant 112a (Random Euclidean Steiner tree constant in 2D)"
+    contributors:
+      - name: "Damek Davis"
+        role: "maintainer"
+      - name: "Paata Ivanisvili"
+        role: "maintainer"
+      - name: "Terence Tao"
+        role: "maintainer"
+    id: "https://github.com/teorth/optimizationproblems/blob/main/constants/112a.md"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/112a.md"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Problem statement and definition of constant 112a."
+  - title: "Random minimal trees"
+    authors:
+      - "E. N. Gilbert"
+    id: "doi:10.1137/0113021"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Published peer-reviewed upper bound 1/sqrt(2) <= 0.7072 for planar random minimal trees."
+  - title: "Subadditive Euclidean functionals and nonlinear growth in geometric probability"
+    authors:
+      - "J. M. Steele"
+    id: "doi:10.1214/aop/1176994411"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Existence of the subadditive limit constant for planar Euclidean functionals."
+  - title: "An upper bound for the random Euclidean Steiner tree constant"
+    authors:
+      - "M. Gupta"
+    id: "https://github.com/mnn31/random-steiner-tree-constant/tree/05a26509e4d444ed7a803293ebabf53ab28a9775"
+    type: "other"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Unrefereed computer-assisted upper bounds down to 0.6500859* on optimizationproblems 112a."
+
+fidelity:
+  divergences:
+    - "Defines C_112a as limsup_{n -> infinity} E[L_SMT(X_1, ..., X_n)] / sqrt(n) directly for finite i.i.d. uniform point configurations in [0, 1]^2, without formalizing Steele's subadditive limit existence theorem (which equates limsup with the limit)."
+    - "Proves C_112a <= 6987/10000 via L_SMT <= L_MST and a 68-rectangle one-step left-probe bound on L_MST without adding a local Steiner-saving separation term (so the same argument implies C_109a <= 0.6987); tighter unrefereed computer-assisted upper bounds down to 0.6500859* exist in the catalog."
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: "Offline numerical construction of the 68-rectangle geometric table and rational-square bounds, plus Lean 4.36.0 formalization and tactic proof drafting."
+
+review:
+  status: "unreviewed"
+  notes: "Awaiting external review."
+
+status:
+  scope: >-
+    Proves SMT2DUB.c112a_le_bound in Lean 4.36.0 with Mathlib v4.36.0.
+    The only sorry stub is the comparator placeholder in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "SMT2DUB.c112a_le_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+alignment:
+  mode: "full"
+  namespace: "SMT2DUB"
+  statements:
+    - source: "optimizationproblems constant 112a, upper bound on the planar random Euclidean Steiner tree constant"
+      lean: "SMT2DUB.c112a_le_bound"
+      module: "Solution"
+      status: "proved"
